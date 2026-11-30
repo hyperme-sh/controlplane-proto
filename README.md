@@ -197,8 +197,7 @@ as Actions artifacts, or wrap them in source-bundle containers.
 This checkout's installable version is **0.2.0**. The stable GitHub release is
 [`v0.24.0`](https://github.com/hyperme-sh/controlplane-proto/releases/tag/v0.24.0)
 (`controlplane_proto-0.24.0`); it is a historical release, not the current
-development version. The package publisher is retired and tag-time admission
-does not publish. This library has no standalone runtime image or TEST channel;
+development version. The package publisher is retired. This library has no standalone runtime image or TEST channel;
 consuming services publish their own GHCR containers and follow moving TEST
 channels. Historical tags and release records remain unchanged. See
 [docs/releasing.md](docs/releasing.md).
