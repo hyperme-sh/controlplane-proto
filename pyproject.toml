@@ -8,7 +8,7 @@ version = "0.2.0"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.13"
-dependencies = ["protobuf>=6.33.6", "grpcio>=1.80.0"]
+dependencies = ["protobuf>=6.33.6", "grpcio>=1.86.0"]
 
 [tool.hatch.build.targets.wheel]
 only-include = ["src/contractecho_pb2.py", "src/contractecho_pb2.pyi", "src/contractecho_pb2_grpc.py"]
