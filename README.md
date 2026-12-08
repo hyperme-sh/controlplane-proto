@@ -167,23 +167,6 @@ Optional schema lint, from `proto/` after `buf dep update`:
 buf lint
 ```
 
-To dump the contract of a built wheel without importing it:
-
-```sh
-uv build --no-sources --out-dir dist
-uv run --frozen python scripts/export_release_contract.py \
-  dist/controlplane_proto-0.2.0-py3-none-any.whl \
-  --output /tmp/proto-contract
-```
-
-Use the wheel filename you actually built and a new output directory.
-`contract.json` is the serialized file descriptor as JSON plus the SHA-256 of
-every packaged runtime and resource file. `evidence.json` binds that contract
-to the wheel digest and the package version. The exporter reads the descriptor
-literal from the generated file's syntax tree. Unknown, missing, or duplicate
-wheel entries are rejected. What that snapshot qualifies is described in
-[docs/releasing.md](docs/releasing.md).
-
 GitHub Actions runs `bash scripts/check.sh` on pull requests, on `main`, and on
 manual runs (`.github/workflows/check.yml`). The job checks out the repo
 read-only and uses pinned actions. On this public repository the job runs on

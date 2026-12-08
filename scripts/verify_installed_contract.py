@@ -1,22 +1,16 @@
-"""Check a freshly installed wheel against its exported artifact contract."""
-import hashlib
-import importlib.metadata
-import json
+"""Verify installed runtime files against the wheel exercised by package CI."""
+from importlib.metadata import distribution
 from pathlib import Path
 import sys
+from zipfile import ZipFile
 
-import contractecho_pb2
-from google.protobuf import descriptor_pb2, json_format
 
-contract = json.loads(Path(sys.argv[1]).read_text())
-distribution = importlib.metadata.distribution('controlplane-proto')
-installed = {str(p): p for p in distribution.files}
-for name, expected in contract['packaged_file_sha256'].items():
-    if name not in installed:
-        raise ValueError(f'Missing installed contract file: {name}')
-    if hashlib.sha256(installed[name].locate().read_bytes()).hexdigest() != expected:
-        raise ValueError(f'Installed contract bytes differ: {name}')
-descriptor = descriptor_pb2.FileDescriptorProto.FromString(contractecho_pb2.DESCRIPTOR.serialized_pb)
-if json_format.MessageToDict(descriptor, preserving_proto_field_name=True) != contract['protobuf_file_descriptor']:
-    raise ValueError('Imported runtime descriptor differs from artifact snapshot')
-print('Installed package bytes and runtime descriptor match the wheel contract')
+wheel = Path(sys.argv[1])
+installed = distribution("controlplane-proto")
+with ZipFile(wheel) as archive:
+    for entry in archive.infolist():
+        if entry.is_dir() or ".dist-info/" in entry.filename:
+            continue
+        path = installed.locate_file(entry.filename)
+        if path.read_bytes() != archive.read(entry):
+            raise ValueError(f"Installed runtime file differs from wheel: {entry.filename}")
